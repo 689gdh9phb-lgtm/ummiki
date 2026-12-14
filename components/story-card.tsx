@@ -4,10 +4,10 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useTelegram } from './telegram-provider'
-import type { Story } from '@/lib/data/stories'
+import type { StoryPreview } from '@/lib/data/stories'
 
 interface StoryCardProps {
-  story: Story
+  story: StoryPreview
   index: number
 }
 

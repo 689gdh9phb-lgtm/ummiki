@@ -19,12 +19,15 @@ export const storyCategories: StoryCategoryOption[] = [
   { id: 'gratitude', label: 'Благодарность' },
 ]
 
-export interface Story {
+export interface StoryPreview {
   id: string
   title: string
   category: StoryCategory
   readingTime: string
   image: string
+}
+
+export interface Story extends StoryPreview {
   content: string[]
   questions: string[]
 }
