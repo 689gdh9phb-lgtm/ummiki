@@ -1,7 +1,6 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Image from 'next/image'
 import { BackButton } from '@/components/back-button'
 import type { Story } from '@/lib/data/stories'
 
@@ -9,20 +8,15 @@ export function StoryDetailView({ story }: { story: Story }) {
   return (
     <main className="min-h-screen bg-gradient-to-b from-background via-background to-secondary/30 pb-12 safe-area-inset">
       <div className="px-5 py-6"><div className="mb-4"><BackButton label="Истории" /></div></div>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4 }}
-        className="mb-6 px-5"
-      >
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl shadow-lg">
-          <Image src={story.image} alt={story.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 700px" />
-        </div>
-      </motion.div>
       <div className="px-5">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="mb-6 rounded-2xl bg-secondary/50 p-5"
+        >
           <h1 className="mb-2 text-2xl font-bold text-foreground">{story.title}</h1>
-          <p className="mb-6 text-sm text-muted-foreground">{story.readingTime} чтения</p>
+          <p className="text-sm text-muted-foreground">{story.readingTime} чтения</p>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}

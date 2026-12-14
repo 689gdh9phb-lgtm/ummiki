@@ -2,9 +2,16 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import Image from 'next/image'
 import { useTelegram } from './telegram-provider'
 import type { StoryPreview } from '@/lib/data/stories'
+
+const categoryLabels: Record<StoryPreview['category'], string> = {
+  honesty: 'Честность',
+  kindness: 'Доброта и помощь',
+  family: 'Семья и дружба',
+  self: 'Работа над собой',
+  gratitude: 'Благодарность',
+}
 
 interface StoryCardProps {
   story: StoryPreview
@@ -26,28 +33,17 @@ export function StoryCard({ story, index }: StoryCardProps) {
         }}
         whileHover={{ scale: 1.01, y: -2 }}
         whileTap={{ scale: 0.98 }}
-        className="bg-card rounded-[20px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
+        className="overflow-hidden rounded-[20px] bg-card shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
       >
-        {/* Image with title overlay */}
-        <div className="relative aspect-[16/10] overflow-hidden">
-          <Image
-            src={story.image}
-            alt={story.title}
-            fill
-            className="object-cover"
-          />
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-          {/* Title on image */}
-          <div className="absolute bottom-0 left-0 right-0 p-4">
-            <h3 className="font-bold text-white text-xl leading-tight">
-              {story.title}
-            </h3>
-          </div>
+        <div className="flex min-h-32 flex-col justify-between gap-4 bg-secondary/50 p-5">
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            {categoryLabels[story.category]}
+          </span>
+          <h3 className="text-xl font-bold leading-tight text-foreground">
+            {story.title}
+          </h3>
         </div>
-        
-        {/* Bottom section with reading time and button */}
-        <div className="px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
             {/* Book icon */}
             <svg 
