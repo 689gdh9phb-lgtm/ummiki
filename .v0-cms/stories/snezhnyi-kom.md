@@ -2,7 +2,7 @@
 title: Снежный ком
 category: family
 readingTime: 4 мин
-image: /images/stories/forgiveness.jpg
+image: /images/stories/forgiveness.png
 imageAlt: Иллюстрация к истории о примирении и дружбе
 questions:
   - Из-за чего началась ссора Самира и Али?

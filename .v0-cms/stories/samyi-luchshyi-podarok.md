@@ -2,7 +2,7 @@
 title: Самый лучший подарок
 category: gratitude
 readingTime: 3 мин
-image: /images/stories/grateful-heart.jpg
+image: /images/stories/grateful-heart.png
 imageAlt: Иллюстрация к истории о благодарности за то, что уже есть
 questions:
   - Что Зайнаб записывала в свой список перед Рамаданом?

@@ -2,7 +2,7 @@
 title: Когда никто не видит
 category: honesty
 readingTime: 4 мин
-image: /images/stories/patience.jpg
+image: /images/stories/patience.png
 imageAlt: Иллюстрация к истории о честности и верности обещанию
 questions:
   - Что мама попросила Мусу сделать перед игрой?

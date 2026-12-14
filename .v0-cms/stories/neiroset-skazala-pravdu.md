@@ -2,7 +2,7 @@
 title: Нейросеть сказала, что это правда
 category: honesty
 readingTime: 4 мин
-image: /images/stories/truthfulness.jpg
+image: /images/stories/truthfulness.png
 imageAlt: Иллюстрация к истории о проверке информации и внимательности
 questions:
   - Почему Юсуф сразу поверил ответу нейросети?

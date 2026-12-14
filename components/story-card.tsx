@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useTelegram } from './telegram-provider'
 import type { StoryPreview } from '@/lib/data/stories'
@@ -35,6 +36,15 @@ export function StoryCard({ story, index }: StoryCardProps) {
         whileTap={{ scale: 0.98 }}
         className="overflow-hidden rounded-[20px] bg-card shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
       >
+        <div className="relative aspect-[16/9] bg-secondary/40">
+          <Image
+            src={story.image}
+            alt={`Иллюстрация к истории «${story.title}»`}
+            fill
+            sizes="(max-width: 768px) 100vw, 600px"
+            className="object-contain"
+          />
+        </div>
         <div className="flex min-h-32 flex-col justify-between gap-4 bg-secondary/50 p-5">
           <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             {categoryLabels[story.category]}

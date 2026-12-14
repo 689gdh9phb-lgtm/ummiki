@@ -2,7 +2,7 @@
 title: Первый снег
 category: gratitude
 readingTime: 3 мин
-image: /images/stories/grateful-heart.jpg
+image: /images/stories/grateful-heart.png
 imageAlt: Иллюстрация к истории о внимательности и благодарности
 questions:
   - Почему утром Ибрахиму не понравился снег?

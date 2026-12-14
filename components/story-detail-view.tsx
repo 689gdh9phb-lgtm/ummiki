@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { BackButton } from '@/components/back-button'
 import type { Story } from '@/lib/data/stories'
@@ -9,6 +10,21 @@ export function StoryDetailView({ story }: { story: Story }) {
     <main className="min-h-screen bg-gradient-to-b from-background via-background to-secondary/30 pb-12 safe-area-inset">
       <div className="px-5 py-6"><div className="mb-4"><BackButton label="Истории" /></div></div>
       <div className="px-5">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="relative mb-6 h-64 overflow-hidden rounded-2xl bg-secondary/40 md:h-80"
+        >
+          <Image
+            src={story.image}
+            alt={`Иллюстрация к истории «${story.title}»`}
+            fill
+            sizes="(max-width: 768px) 100vw, 768px"
+            priority
+            className="object-contain"
+          />
+        </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
